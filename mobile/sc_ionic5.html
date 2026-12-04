@@ -13,16 +13,18 @@
             </p>
         </ion-label>
     </ion-item>
-    <ion-grid>
-        <ion-row>
-            <ion-col>
-                <ion-radio-group [name]="question.optiongroupname" [(ngModel)]="question.optionselected">
-                    <ng-container *ngFor="let row of question.rows">
+    <ion-radio-group [name]="question.optiongroupname" [(ngModel)]="question.optionselected">
+        <ion-grid class="sc-grid">
+            <ng-container *ngFor="let row of question.rows">
+                <ion-row
+                    class="sc-row"
+                    [class.sc-row-struck]="row.distractorselected"
+                    [hidden]="(row.optionvalue == -1 && question.optionselected == -1) || row.optionvalue == null">
+                    <ion-col class="sc-cell" [class.sc-cell-struck]="row.distractorselected">
                         <ion-item
                             class="ion-text-wrap {{row.qclass}}"
                             [class.qtype-sc-highlight]="row.highlight"
-                            [attr.number]="row.optionvalue"
-                            [hidden]="(row.optionvalue == -1 && question.optionselected == -1) || row.optionvalue == null">
+                            [attr.number]="row.optionvalue">
                             <ion-radio
                                 [id]="row.optionid"
                                 [attr.number]="row.optionvalue"
@@ -38,7 +40,7 @@
                                             [componentId]="row.optionid + 'label'"
                                             [contextLevel]="contextLevel" [contextInstanceId]="contextInstanceId" [courseId]="courseId"
                                             [text]="row.optiontext"
-                                            [style.textDecoration]="row.distractorselected ? 'line-through' : 'initial'">
+                                            [class.sc-struck]="row.distractorselected">
                                         </core-format-text>
                                     </p>
                                     <div *ngIf="row.feedback" class="scspecificfeedback ng-star-inserted">
@@ -48,32 +50,33 @@
                                 </div>
                             </ion-radio>
                         </ion-item>
-                    </ng-container>
-                </ion-radio-group>
-            </ion-col>
-            <ion-col size="auto">
-                <ng-container *ngFor="let row of question.rows">
-                    <ion-item
-                        lines="none"
-                        class="ion-no-padding {{row.qclass}}"
-                        [attr.number]="row.optionvalue"
-                        [hidden]="(row.optionvalue == -1 && question.optionselected == -1) || row.optionvalue == null">
-                        <ion-checkbox
-                            part="container"
-                            *ngIf="row.optionvalue != -1"
-                            [(ngModel)]="row.distractorselected"
-                            [id]="row.distractorid"
-                            [name]="row.distractorname"
-                            [attr.number]="row.optionvalue"
-                            [value]="1"
-                            [disabled]="row.disabled"
-                            (ionChange)="clickdistractor(row.distractorselected, row.optionvalue);">
-                        </ion-checkbox>
-                    </ion-item>
-                </ng-container>
-            </ion-col>
-        </ion-row>
-    </ion-grid>
+                    </ion-col>
+                    <ion-col size="auto" class="sc-distractor-col">
+                        <ion-item
+                            lines="none"
+                            class="ion-no-padding {{row.qclass}}"
+                            [attr.number]="row.optionvalue">
+                            <ion-checkbox
+                                part="container"
+                                class="sc-distractor"
+                                [class.sc-distractor-on]="row.distractorselected"
+                                [attr.aria-label]="row.distractorlabel"
+                                [attr.title]="row.distractorlabel"
+                                *ngIf="row.optionvalue != -1"
+                                [(ngModel)]="row.distractorselected"
+                                [id]="row.distractorid"
+                                [name]="row.distractorname"
+                                [attr.number]="row.optionvalue"
+                                [value]="1"
+                                [disabled]="row.disabled"
+                                (ionChange)="clickdistractor(row.distractorselected, row.optionvalue);">
+                            </ion-checkbox>
+                        </ion-item>
+                    </ion-col>
+                </ion-row>
+            </ng-container>
+        </ion-grid>
+    </ion-radio-group>
     <div *ngIf="question.scoringmethodlabel && question.scoringmethodhelp" class="scoringmethod">
         <hr>
         <ion-item (click)="scoringmethodhelp=!scoringmethodhelp" class="ion-text-wrap">

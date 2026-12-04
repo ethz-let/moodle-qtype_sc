@@ -101,6 +101,8 @@ var result = {
             var distractorid = distractorcheckbox !== null ? distractorcheckbox.getAttribute('id') : null;
             var distractorname = distractorcheckbox !== null ? distractorcheckbox.getAttribute('name') : null;
             var distractorselected = distractorcheckbox !== null ? (distractorcheckbox.checked ? 1 : 0) : 0;
+            var distractorlabelel = d.querySelector('.scdistractorbutton label');
+            var distractorlabel = distractorlabelel !== null ? distractorlabelel.getAttribute('title') : null;
 
             var feedback = d.querySelector('div');
             feedback = feedback !== null ? feedback.innerHTML : '';
@@ -115,6 +117,7 @@ var result = {
                 distractorid: distractorid,
                 distractorname: distractorname,
                 distractorselected: distractorselected,
+                distractorlabel: distractorlabel,
                 feedback: feedback,
                 disabled: disabled,
                 qclass: qclass,

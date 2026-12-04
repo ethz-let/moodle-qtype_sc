@@ -7,42 +7,123 @@
     background-color: unset !important;
 }
 
-.qtype-sc .checkbox .checkbox-icon {
-    width: unset;
-    height: unset;
-}
-
-.qtype-sc .checkbox .checkbox-inner {
-    top: unset;
-    border-width: unset;
-    border-top-width: unset;
-    border-left-width: unset;
-    border-style: unset;
-    border-color: unset;
-    -webkit-transform: unset;
-    transform: unset;
-    width: min-content;
-    height: min-content;
+/*
+ * Distractor "cross-out" control.
+ * Same look as the web version: a small box with a struck-through "S".
+ * The element stays an <ion-checkbox>, so the submitted data is unchanged;
+ * only the appearance differs. Uses Ionic CSS variables / parts (Ionic 5 and 7).
+ */
+.qtype-sc ion-checkbox.sc-distractor {
+    --size: 32px;
+    --border-radius: 4px;
+    --border-width: 1px;
+    --border-color: var(--ion-color-step-450, #9f9f9f);
+    --border-color-checked: var(--ion-color-danger, #eb445a);
+    --background: var(--ion-color-step-100, #f6f7f8);
+    --background-checked: var(--ion-color-step-250, #d3d3d3);
+    --checkmark-color: transparent;
+    --checkmark-width: 0;
     position: relative;
-    left: 0;
-    padding: 0 5px;
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--size);
+    height: var(--size);
+    min-width: var(--size);
+    margin: 4px;
 }
 
-.qtype-sc .checkbox .checkbox-checked .checkbox-inner {
-    left: 0;
+/* Hide the tick mark, the struck "S" below replaces it. */
+.qtype-sc ion-checkbox.sc-distractor::part(mark) {
+    display: none;
 }
 
-.qtype-sc .checkbox .checkbox-icon .checkbox-inner:after {
-    position: relative;
-    left: 0;
+/* The struck-through "S" (same glyph as the web version). */
+.qtype-sc ion-checkbox.sc-distractor::after {
     content: "S";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--ion-text-color, #000);
     text-decoration: line-through;
-    color: #fff;
+    text-decoration-thickness: 2px;
+    opacity: 0.55;
+    pointer-events: none;
 }
 
-.checkbox .checkbox-icon:not(.checkbox-checked) {
-    border-color: #a7a7a7;
-    background-color: #a7a7a7;
+/* Crossed out: darker box, bold struck "S". */
+.qtype-sc ion-checkbox.sc-distractor.sc-distractor-on::after {
+    font-weight: 700;
+    opacity: 1;
+    color: var(--ion-color-danger, #eb445a);
+}
+
+/* Review / read-only: keep the state clearly visible (Ionic fades disabled to 0.3). */
+.qtype-sc ion-checkbox.sc-distractor.checkbox-disabled {
+    opacity: 0.7;
+}
+
+/*
+ * Row layout: option cell and cross-out box live in the same row, so the box
+ * is always vertically centred against the whole cell (text, wrapped text or image).
+ */
+.qtype-sc ion-grid.sc-grid {
+    padding: 0;
+}
+
+.qtype-sc ion-row.sc-row {
+    align-items: stretch;
+}
+
+.qtype-sc ion-col.sc-cell {
+    position: relative;
+    padding: 0;
+}
+
+.qtype-sc ion-col.sc-distractor-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.qtype-sc ion-col.sc-distractor-col ion-item {
+    --min-height: 0;
+    --inner-padding-end: 0;
+    --padding-start: 0;
+}
+
+/*
+ * Crossed-out option: dim the cell content (text or image) and draw a
+ * strike line across the whole cell, like a pencil mark on a paper exam.
+ * The line is an overlay on the cell, so it also works for image-only options.
+ */
+.qtype-sc core-format-text.sc-struck {
+    opacity: 0.4;
+}
+
+.qtype-sc ion-col.sc-cell-struck ion-radio::part(container) {
+    opacity: 0.4;
+}
+
+.qtype-sc ion-col.sc-cell-struck::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    left: 8px;
+    z-index: 2;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ion-color-danger, #eb445a);
+    transform: translateY(-50%);
+    pointer-events: none; /* Taps still reach the option underneath. */
 }
 
 .qtype-sc .scoringmethod {
